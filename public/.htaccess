@@ -2,6 +2,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Social crawlers get server-rendered preview tags (album cover) for client deliveries.
+  RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|facebookcatalog|meta-externalagent|WhatsApp|Twitterbot|TelegramBot|Discordbot|Slackbot|LinkedInBot|Pinterest|Applebot|SkypeUriPreview|Viber|redditbot|Embedly|vkShare|Googlebot-Image) [NC]
+  RewriteRule ^(delivery|preview)/([A-Za-z0-9-]+)/?$ bot-preview.php?type=$1&slug=$2 [L,QSA]
+
   # Force SPA routes to index.html (even if directory exists)
   # This handles /portfolio, /about, /services, /contact, /privacy
   RewriteRule ^(portfolio|about|services|contact|privacy)/?$ index.html [L]
