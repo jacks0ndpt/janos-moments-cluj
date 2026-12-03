@@ -266,7 +266,7 @@ function triggerPostSheet(kind: "zip" | "gallery") {
           content={ready ? ready.preview.couple_names : "Jimmy Hada Photography"}
         />
         <meta property="og:description" content="Photography by Jimmy Hada" />
-        {cover && <meta property="og:image" content={previewImageUrl(cover.storage_path)} />}
+        {cover && ready?.preview.link_preview_image !== "default" && <meta property="og:image" content={previewImageUrl(cover.storage_path)} />}
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 

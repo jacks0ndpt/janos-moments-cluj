@@ -430,6 +430,7 @@ export type Database = {
           full_gallery_url: string | null
           id: string
           is_published: boolean
+          link_preview_image: string
           message: string | null
           post_download_cta: string
           post_download_heading: string | null
@@ -451,6 +452,7 @@ export type Database = {
           full_gallery_url?: string | null
           id?: string
           is_published?: boolean
+          link_preview_image?: string
           message?: string | null
           post_download_cta?: string
           post_download_heading?: string | null
@@ -471,6 +473,7 @@ export type Database = {
           full_gallery_url?: string | null
           id?: string
           is_published?: boolean
+          link_preview_image?: string
           message?: string | null
           post_download_cta?: string
           post_download_heading?: string | null

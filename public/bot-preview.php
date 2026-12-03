@@ -31,20 +31,21 @@ function fetch_json($endpoint, $key) {
 $title = 'Jimmy Hada Photography';
 $image = $DEFAULT_IMAGE;
 if ($slug !== '') {
-  $q = $SUPABASE_URL . '/rest/v1/same_day_previews?select=id,couple_names,cover:same_day_preview_images!same_day_previews_cover_image_fk(storage_path)'
+  $q = $SUPABASE_URL . '/rest/v1/same_day_previews?select=id,couple_names,link_preview_image,cover:same_day_preview_images!same_day_previews_cover_image_fk(storage_path)'
      . '&slug=eq.' . rawurlencode($slug) . '&is_published=eq.true&limit=1';
   $rows = fetch_json($q, $ANON_KEY);
   if (is_array($rows) && isset($rows[0])) {
     $row = $rows[0];
     if (!empty($row['couple_names'])) $title = $row['couple_names'] . ' — Jimmy Hada Photography';
+    $useDefault = isset($row['link_preview_image']) && $row['link_preview_image'] === 'default';
     $path = isset($row['cover']['storage_path']) ? $row['cover']['storage_path'] : null;
-    if (!$path) {
+    if (!$useDefault && !$path) {
       // No cover chosen: use the first image in order.
       $imgs = fetch_json($SUPABASE_URL . '/rest/v1/same_day_preview_images?select=storage_path&preview_id=eq.'
         . rawurlencode($row['id']) . '&order=position.asc&limit=1', $ANON_KEY);
       if (is_array($imgs) && isset($imgs[0]['storage_path'])) $path = $imgs[0]['storage_path'];
     }
-    if ($path) {
+    if (!$useDefault && $path) {
       $image = $SUPABASE_URL . '/storage/v1/object/public/gallery/' . implode('/', array_map('rawurlencode', explode('/', $path)));
     }
   }

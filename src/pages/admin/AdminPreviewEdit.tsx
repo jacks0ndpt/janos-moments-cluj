@@ -400,6 +400,21 @@ export default function AdminPreviewEdit() {
             </>
           )}
           <div className="min-w-0">
+            <Label>Shared link preview</Label>
+            <Select
+              value={preview.link_preview_image}
+              onValueChange={(v) => patch({ link_preview_image: v })}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="cover">Album cover</SelectItem>
+                <SelectItem value="default">Jimmy Hada default image</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="min-w-0">
             <Label>Post-download CTA</Label>
             <Select
               value={preview.post_download_cta}

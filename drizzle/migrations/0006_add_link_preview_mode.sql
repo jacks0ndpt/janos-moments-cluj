@@ -1,0 +1,1 @@
+ALTER TABLE public.same_day_previews ADD COLUMN link_preview_image text NOT NULL DEFAULT 'cover' CHECK (link_preview_image IN ('cover','default'));
