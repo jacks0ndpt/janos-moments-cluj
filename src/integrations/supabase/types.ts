@@ -25,6 +25,7 @@ export type Database = {
           language: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           category_id?: string | null
@@ -67,6 +68,7 @@ export type Database = {
           price: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_date?: string | null
@@ -93,35 +95,36 @@ export type Database = {
       }
       experience_page: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           is_enabled: boolean
-          seo: Json
+          seo: NonNullable<Json>
           singleton: boolean
-          slots: Json
+          slots: NonNullable<Json>
           teaser_enabled: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           is_enabled?: boolean
-          seo?: Json
+          seo?: NonNullable<Json>
           singleton?: boolean
-          slots?: Json
+          slots?: NonNullable<Json>
           teaser_enabled?: boolean
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           is_enabled?: boolean
-          seo?: Json
+          seo?: NonNullable<Json>
           singleton?: boolean
-          slots?: Json
+          slots?: NonNullable<Json>
           teaser_enabled?: boolean
           updated_at?: string
         }
@@ -139,6 +142,7 @@ export type Database = {
           status: Database["public"]["Enums"]["gallery_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -184,6 +188,7 @@ export type Database = {
           uploaded_by: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           alt_en?: string | null
           alt_ro?: string | null
@@ -254,6 +259,7 @@ export type Database = {
           updated_at: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           cover_image_id?: string | null
@@ -316,6 +322,7 @@ export type Database = {
           image_id: string
           position: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -346,6 +353,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           created_at?: string
@@ -375,6 +383,7 @@ export type Database = {
           storage_path: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_size?: number | null
@@ -430,6 +439,7 @@ export type Database = {
           updated_at: string
           wedding_date: string
         }
+        ComputedFields: never
         Insert: {
           available_until?: string | null
           couple_names: string
@@ -482,35 +492,36 @@ export type Database = {
       }
       services_page: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           is_enabled: boolean
-          media: Json
-          section_order: Json
-          seo: Json
+          media: NonNullable<Json>
+          section_order: NonNullable<Json>
+          seo: NonNullable<Json>
           singleton: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           is_enabled?: boolean
-          media?: Json
-          section_order?: Json
-          seo?: Json
+          media?: NonNullable<Json>
+          section_order?: NonNullable<Json>
+          seo?: NonNullable<Json>
           singleton?: boolean
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           is_enabled?: boolean
-          media?: Json
-          section_order?: Json
-          seo?: Json
+          media?: NonNullable<Json>
+          section_order?: NonNullable<Json>
+          seo?: NonNullable<Json>
           singleton?: boolean
           updated_at?: string
         }
@@ -523,6 +534,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -556,7 +568,7 @@ export type Database = {
         Returns: undefined
       }
       portfolio_story_categories: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category_position: number
           category_slug: string
