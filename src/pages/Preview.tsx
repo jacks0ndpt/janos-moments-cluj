@@ -150,6 +150,9 @@ export default function Preview() {
   const mode = ready?.preview.delivery_mode ?? "preview";
   const showPreviewContent = mode !== "full";
   const showDelivery = mode !== "preview";
+  // The mobile Share / Download All bar and the Back to top button share the
+  // bottom-right corner, so the button only lifts above the bar while it shows.
+  const actionBarsVisible = showTop && !shareInView && lightbox === null;
 
   async function share() {
     const title = ready
@@ -508,7 +511,11 @@ function triggerPostSheet(kind: "zip" | "gallery") {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/80 text-foreground/80 backdrop-blur-sm transition-colors hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className={`fixed right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/80 text-foreground/80 backdrop-blur-sm transition-colors hover:border-primary hover:text-primary focus:outline-none focus-visible:ring-1 focus-visible:ring-ring ${
+            actionBarsVisible
+              ? "bottom-5 max-sm:bottom-[calc(env(safe-area-inset-bottom,0px)_+_80px)]"
+              : "bottom-5"
+          }`}
         >
           <ArrowUp size={18} aria-hidden="true" />
         </button>
@@ -517,11 +524,9 @@ function triggerPostSheet(kind: "zip" | "gallery") {
 
       {ready && (
         <div
-          aria-hidden={!(showTop && !shareInView && lightbox === null)}
+          aria-hidden={!actionBarsVisible}
           className={`fixed inset-x-0 z-40 flex justify-center transition-opacity duration-300 sm:hidden ${
-            showTop && !shareInView && lightbox === null
-              ? "opacity-100"
-              : "pointer-events-none opacity-0"
+            actionBarsVisible ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
           style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 20px)" }}
         >
@@ -529,7 +534,7 @@ function triggerPostSheet(kind: "zip" | "gallery") {
             <button
               type="button"
               onClick={share}
-              tabIndex={showTop && !shareInView && lightbox === null ? 0 : -1}
+              tabIndex={actionBarsVisible ? 0 : -1}
               className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-[11px] uppercase tracking-[0.16em] text-foreground focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
               <Share2 size={15} aria-hidden="true" /> Share
@@ -541,7 +546,7 @@ function triggerPostSheet(kind: "zip" | "gallery") {
                   type="button"
                   onClick={downloadAll}
                   disabled={zipping}
-                  tabIndex={showTop && !shareInView && lightbox === null ? 0 : -1}
+                  tabIndex={actionBarsVisible ? 0 : -1}
                   className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-[11px] uppercase tracking-[0.16em] text-foreground focus:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60"
                 >
                   <Download size={15} aria-hidden="true" />
