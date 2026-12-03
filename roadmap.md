@@ -28,6 +28,12 @@
 - [x] Verify reorder, reload and public order on desktop and mobile; restore original photo positions after testing.
 - [x] Check ordering tests and automated TypeScript/build results (8 tests pass; automated build OK).
 
+# Homepage featured repair
+
+- [ ] Align featured visibility with Portfolio's Story-independent data flow.
+- [ ] Resolve archived featured images in admin and label their public state.
+- [ ] Verify homepage rendering, targeted tests and automated build.
+
 # Story detail UX polish
 
 - [x] Add bilingual hero breadcrumb and reuse Portfolio mobile back-to-top; retain existing intro paragraph breaks.

@@ -18,12 +18,12 @@ export default function AdminHomepage() {
   async function load() {
     const [f, i] = await Promise.all([
       supabase.from("homepage_featured").select("*").order("position"),
-      supabase.from("gallery_images").select("*").eq("status", "published"),
+      supabase.from("gallery_images").select("*"),
     ]);
     const imgMap = new Map((i.data ?? []).map((r) => [r.id, r]));
     setFeatured((f.data ?? []).map((r) => ({ ...r, image: imgMap.get(r.image_id) })));
     const featIds = new Set((f.data ?? []).map((r) => r.image_id));
-    setAvailable((i.data ?? []).filter((r) => !featIds.has(r.id)));
+    setAvailable((i.data ?? []).filter((r) => r.status === "published" && !featIds.has(r.id)));
   }
   useEffect(() => { load(); }, []);
 
@@ -66,7 +66,18 @@ export default function AdminHomepage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {featured.map((f) => (
                 <SortableCard key={f.id} id={f.id} onRemove={() => remove(f.image_id)}>
-                  {f.image && <GalleryImage path={f.image.storage_path} className="w-full h-full object-cover" />}
+                  {f.image ? (
+                    <GalleryImage path={f.image.storage_path} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="flex h-full items-center justify-center p-2 text-center text-xs text-muted-foreground">
+                      Image not found
+                    </div>
+                  )}
+                  {f.image && f.image.status !== "published" && (
+                    <span className="absolute inset-x-1 bottom-1 rounded-sm bg-background/90 px-2 py-1 text-center text-xs text-foreground">
+                      {f.image.status} — hidden publicly
+                    </span>
+                  )}
                 </SortableCard>
               ))}
             </div>

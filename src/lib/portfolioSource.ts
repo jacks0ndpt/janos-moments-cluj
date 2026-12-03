@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { isHomepageFeaturedVisible } from "@/lib/homepageFeatured";
 
 export type UICategory = "weddings" | "events" | "couples";
 export type PortfolioImage = {
@@ -132,28 +133,29 @@ export async function loadFeaturedImages(limit = 4): Promise<PortfolioImage[]> {
     const all = await loadAllImages();
     return all.slice(0, limit);
   }
-  const { data, error } = await supabase
-    .from("homepage_featured")
-    .select(
-      "position, gallery_images!inner(id, storage_path, alt_ro, alt_en, width, height, status, gallery_stories!gallery_images_story_id_fkey!inner(status, gallery_categories!inner(slug, status)))"
-    )
-    .order("position", { ascending: true });
-  if (error) throw error;
-  const rows = (data ?? []) as any[];
+  const [featured, meta] = await Promise.all([
+    supabase
+      .from("homepage_featured")
+      .select(
+        "position, gallery_images!inner(id, story_id, storage_path, alt_ro, alt_en, width, height, status)"
+      )
+      .order("position", { ascending: true }),
+    supabase.rpc("portfolio_story_categories"),
+  ]);
+  if (featured.error) throw featured.error;
+  if (meta.error) throw meta.error;
+  const byStory = new Map((meta.data ?? []).map((m) => [m.story_id, m]));
+  const visibleStoryIds = new Set(byStory.keys());
+  const rows = (featured.data ?? []) as any[];
   return rows
-    .filter(
-      (r) =>
-        r.gallery_images?.status === "published" &&
-        r.gallery_images.gallery_stories?.status === "published" &&
-        r.gallery_images.gallery_stories.gallery_categories?.status === "published"
-    )
+    .filter((r) => isHomepageFeaturedVisible(r, visibleStoryIds))
     .slice(0, limit)
     .map((r) => ({
       id: r.gallery_images.id,
       src: publicUrl(r.gallery_images.storage_path),
       alt: r.gallery_images.alt_ro ?? r.gallery_images.alt_en ?? "",
       category:
-        DB_TO_UI[r.gallery_images.gallery_stories.gallery_categories.slug] ?? "weddings",
+        DB_TO_UI[byStory.get(r.gallery_images.story_id)!.category_slug] ?? "weddings",
       aspectRatio: aspectFromDims(r.gallery_images.width, r.gallery_images.height),
     }));
 }
