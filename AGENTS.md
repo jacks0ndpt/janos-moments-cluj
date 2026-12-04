@@ -10,3 +10,4 @@
 - Story detail pages reuse the Portfolio back-to-top control with explicit visibility, preserving its mobile behavior and hiding it during lightbox viewing.
 - The public Stories overview reads published existing gallery_stories and resolves covers through gallery_images IDs and the existing public URL helper; this preserves the single content and storage system.- The sitemap is generated at build time by vite-plugin-sitemap; published Story URLs are fetched from the database during the build, so new Stories appear in the sitemap only after the next build/deploy.
 - Social link previews for /delivery and /preview are served by public/bot-preview.php via a crawler-only .htaccess rewrite on cPanel; crawlers don't run JS and the host is a static SPA.
+- Homepage featured visibility uses published images plus portfolio_story_categories(), not Story publication; archived default Stories must not hide curated homepage photos.

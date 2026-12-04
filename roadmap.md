@@ -30,9 +30,9 @@
 
 # Homepage featured repair
 
-- [ ] Align featured visibility with Portfolio's Story-independent data flow.
-- [ ] Resolve archived featured images in admin and label their public state.
-- [ ] Verify homepage rendering, targeted tests and automated build.
+- [x] Align featured visibility with Portfolio's Story-independent data flow.
+- [x] Resolve archived featured images in admin and label their public state.
+- [x] Verify homepage rendering, targeted tests and automated build.
 
 # Story detail UX polish
 
