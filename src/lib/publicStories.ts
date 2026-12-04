@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { StoryRow } from "@/lib/storyEditor";
 
-export type PublicStory = Pick<StoryRow, "id" | "slug" | "title_en" | "title_ro" | "venue" | "location" | "event_date" | "cover_image_id"> & {
+export type PublicStory = Pick<StoryRow, "id" | "slug" | "title_en" | "title_ro" | "venue" | "location" | "event_date" | "cover_image_id"> & Partial<Pick<StoryRow, "intro_en" | "intro_ro">> & {
   cover: { storage_path: string; alt_en: string | null; alt_ro: string | null } | null;
 };
 
@@ -44,7 +44,7 @@ export async function loadPublicStory(slug: string): Promise<PublicStoryDetail |
 
 export async function loadPublicStories(): Promise<PublicStory[]> {
   const result = await supabase.from("gallery_stories")
-    .select("id, slug, title_en, title_ro, venue, location, event_date, cover_image_id, status")
+    .select("id, slug, title_en, title_ro, venue, location, event_date, intro_en, intro_ro, cover_image_id, status")
     .eq("status", "published").order("position");
   if (result.error) throw result.error;
   const stories = publishedStories(result.data ?? []);

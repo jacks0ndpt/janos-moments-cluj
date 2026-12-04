@@ -10,6 +10,7 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import FAQSection from '@/components/sections/FAQSection';
 import ContactForm from '@/components/sections/ContactForm';
 import LocalTrustSection from '@/components/sections/LocalTrustSection';
+import FeaturedStoriesSection from '@/components/sections/FeaturedStoriesSection';
 import ExperienceTeaser from '@/components/sections/ExperienceTeaser';
 
 const Index = () => {
@@ -64,6 +65,8 @@ const Index = () => {
         <HeroSection />
         
         <PortfolioSection showFilters={false} limit={4} />
+
+        <FeaturedStoriesSection />
 
         <ExperienceTeaser />
 

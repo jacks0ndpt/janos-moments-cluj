@@ -30,7 +30,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Portfolio
     'portfolio.title': 'Portfolio',
     'portfolio.intro': 'A selection of weddings and events captured in a documentary, unobtrusive style. Focus on people, moments and emotion.',
-    'portfolio.cta': 'View Gallery',
+    'portfolio.cta': 'View portfolio',
     'portfolio.filter.all': 'All',
     'portfolio.filter.weddings': 'Weddings',
     'portfolio.filter.events': 'Baptisms',
@@ -140,7 +140,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Portfolio
     'portfolio.title': 'Portofoliu',
     'portfolio.intro': 'O selecție de nunți și evenimente surprinse documentar, discret. Accent pe oameni, emoții și atmosferă.',
-    'portfolio.cta': 'Vezi galeria',
+    'portfolio.cta': 'Vezi portofoliul',
     'portfolio.filter.all': 'Toate',
     'portfolio.filter.weddings': 'Nunți',
     'portfolio.filter.events': 'Botezuri',
