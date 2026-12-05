@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { loadPublicStories } from "@/lib/publicStories";
 import { publicUrl } from "@/lib/portfolioSource";
@@ -41,10 +42,10 @@ export default function FeaturedStoriesSection() {
             );
           })}
         </div>
-        <div className="mt-14">
-          <Link to="/stories" className="text-sm text-muted-foreground hover:text-foreground border-b border-transparent hover:border-foreground pb-0.5 transition-colors">
-            {ro ? "Toate poveștile →" : "All stories →"}
-          </Link>
+        <div className="mt-14 text-center">
+          <Button asChild variant="outline" size="lg">
+            <Link to="/stories">{ro ? "Toate poveștile" : "All stories"}</Link>
+          </Button>
         </div>
       </div>
     </section>
