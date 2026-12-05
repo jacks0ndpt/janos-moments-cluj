@@ -6,13 +6,20 @@ export type HomepageFeaturedVisibilityRow = {
 };
 
 /**
- * Homepage curation depends on a published image and a publicly visible
- * Portfolio category. Story publication is intentionally independent.
+ * Explicit homepage curation depends only on image publication, not
+ * Portfolio membership or the parent Story's publication/category.
  */
 export function isHomepageFeaturedVisible(
   row: HomepageFeaturedVisibilityRow,
-  visibleStoryIds: ReadonlySet<string>,
 ): boolean {
   const image = row.gallery_images;
-  return image?.status === "published" && visibleStoryIds.has(image.story_id);
+  return image?.status === "published";
+}
+
+export function selectHomepageFeatured<T extends HomepageFeaturedVisibilityRow>(
+  rows: T[],
+  limit?: number,
+): T[] {
+  const visible = rows.filter(isHomepageFeaturedVisible);
+  return limit === undefined ? visible : visible.slice(0, limit);
 }

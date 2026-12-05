@@ -14,6 +14,7 @@ import {
 interface PortfolioSectionProps {
   showFilters?: boolean;
   limit?: number;
+  featured?: boolean;
 }
 
 // Optimized image component - no per-image scroll listeners
@@ -98,7 +99,7 @@ const PortfolioImageCard = memo(({
 
 PortfolioImageCard.displayName = 'PortfolioImageCard';
 
-const PortfolioSection = ({ showFilters = true, limit }: PortfolioSectionProps) => {
+const PortfolioSection = ({ showFilters = true, limit, featured = false }: PortfolioSectionProps) => {
   const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<'all' | 'weddings' | 'events' | 'couples'>('all');
   const [portfolioImages, setPortfolioImages] = useState<PortfolioImage[]>([]);
@@ -107,7 +108,7 @@ const PortfolioSection = ({ showFilters = true, limit }: PortfolioSectionProps) 
 
   // Load images from the active data source (JSON or DB).
   useEffect(() => {
-    const featuredMode = !showFilters && typeof limit === 'number';
+    const featuredMode = featured || (!showFilters && typeof limit === 'number');
     const loader = featuredMode ? loadFeaturedImages(limit) : loadAllImages();
     loader
       .then((imgs) => {
@@ -121,7 +122,7 @@ const PortfolioSection = ({ showFilters = true, limit }: PortfolioSectionProps) 
         setLoadError(true);
         setLoading(false);
       });
-  }, [showFilters, limit]);
+  }, [showFilters, limit, featured]);
 
   const filteredImages = activeFilter === 'all' 
     ? portfolioImages 
@@ -221,7 +222,7 @@ const PortfolioSection = ({ showFilters = true, limit }: PortfolioSectionProps) 
           )}
 
           {/* CTA */}
-          {limit && (
+          {(featured || Boolean(limit)) && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

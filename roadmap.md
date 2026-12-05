@@ -34,6 +34,12 @@
 - [x] Resolve archived featured images in admin and label their public state.
 - [x] Verify homepage rendering, targeted tests and automated build.
 
+# Homepage featured Story photos
+
+- [x] Remove the homepage-only four-photo cap while preserving its Portfolio button.
+- [x] Allow curated published Story photos independently of Portfolio membership.
+- [x] Verified all eight real photos visibly load in saved order at 1252px and 390px; six regression tests pass and automated build is OK.
+
 # Story detail UX polish
 
 - [x] Add bilingual hero breadcrumb and reuse Portfolio mobile back-to-top; retain existing intro paragraph breaks.

@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { isHomepageFeaturedVisible } from "@/lib/homepageFeatured";
+import { selectHomepageFeatured } from "@/lib/homepageFeatured";
 
 export type UICategory = "weddings" | "events" | "couples";
 export type PortfolioImage = {
@@ -128,10 +128,10 @@ export async function loadCategoryImages(cat: UICategory): Promise<PortfolioImag
   return all.filter((i) => i.category === cat);
 }
 
-export async function loadFeaturedImages(limit = 4): Promise<PortfolioImage[]> {
+export async function loadFeaturedImages(limit?: number): Promise<PortfolioImage[]> {
   if (getGallerySource() === "json") {
     const all = await loadAllImages();
-    return all.slice(0, limit);
+    return limit === undefined ? all : all.slice(0, limit);
   }
   const [featured, meta] = await Promise.all([
     supabase
@@ -145,17 +145,14 @@ export async function loadFeaturedImages(limit = 4): Promise<PortfolioImage[]> {
   if (featured.error) throw featured.error;
   if (meta.error) throw meta.error;
   const byStory = new Map((meta.data ?? []).map((m) => [m.story_id, m]));
-  const visibleStoryIds = new Set(byStory.keys());
   const rows = (featured.data ?? []) as any[];
-  return rows
-    .filter((r) => isHomepageFeaturedVisible(r, visibleStoryIds))
-    .slice(0, limit)
+  return selectHomepageFeatured(rows, limit)
     .map((r) => ({
       id: r.gallery_images.id,
       src: publicUrl(r.gallery_images.storage_path),
       alt: r.gallery_images.alt_ro ?? r.gallery_images.alt_en ?? "",
       category:
-        DB_TO_UI[byStory.get(r.gallery_images.story_id)!.category_slug] ?? "weddings",
+        DB_TO_UI[byStory.get(r.gallery_images.story_id)?.category_slug ?? "weddings"] ?? "weddings",
       aspectRatio: aspectFromDims(r.gallery_images.width, r.gallery_images.height),
     }));
 }

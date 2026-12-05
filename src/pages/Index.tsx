@@ -64,7 +64,7 @@ const Index = () => {
       <main>
         <HeroSection />
         
-        <PortfolioSection showFilters={false} limit={4} />
+        <PortfolioSection showFilters={false} featured />
 
         <FeaturedStoriesSection />
 
