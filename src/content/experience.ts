@@ -1,3 +1,4 @@
+import { PAGE_SEO } from '@/lib/pageSeo';
 // Default (approved) bilingual copy for the public Experience page.
 // Admin-saved content is deep-merged over these defaults, so nothing ever
 // disappears if a field is left empty in Admin.
@@ -102,16 +103,8 @@ export const DEFAULT_SLOT_ALTS: Record<ExperienceSlotKey, { en: string; ro: stri
 };
 
 export const DEFAULT_SEO: Record<Lang, ExperienceSeo> = {
-  en: {
-    title: 'More Than Wedding Photography | Jimmy Hada',
-    description:
-      'Discover how experience, calm guidance and thoughtful preparation can shape both your wedding photographs and the way your wedding day feels.',
-  },
-  ro: {
-    title: 'Mai mult decât fotografie de nuntă | Jimmy Hada',
-    description:
-      'Descoperiți cum experiența, îndrumarea calmă și pregătirea atentă pot influența atât fotografiile, cât și felul în care se simte ziua nunții.',
-  },
+  ro: { ...PAGE_SEO.experience.ro },
+  en: { ...PAGE_SEO.experience.en },
 };
 
 export const DEFAULT_CONTENT: Record<Lang, ExperienceContent> = {

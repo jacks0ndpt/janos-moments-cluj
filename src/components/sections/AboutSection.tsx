@@ -11,6 +11,7 @@ interface AboutSectionProps {
 
 const AboutSection = ({ isFullPage = false }: AboutSectionProps) => {
   const { t } = useLanguage();
+  const Heading = isFullPage ? motion.h1 : motion.h2;
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
@@ -84,7 +85,7 @@ const AboutSection = ({ isFullPage = false }: AboutSectionProps) => {
             style={{ y: textY, opacity: textOpacity }}
             className={isFullPage ? '' : 'lg:col-span-3'}
           >
-            <motion.h2 
+            <Heading 
               className="font-heading text-4xl md:text-5xl lg:text-6xl mb-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -92,7 +93,7 @@ const AboutSection = ({ isFullPage = false }: AboutSectionProps) => {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               {t('about.title')}
-            </motion.h2>
+            </Heading>
             
             <motion.p 
               className="text-lg md:text-xl text-foreground mb-4 leading-relaxed"

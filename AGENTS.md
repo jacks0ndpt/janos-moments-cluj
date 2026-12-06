@@ -11,3 +11,7 @@
 - The public Stories overview reads published existing gallery_stories and resolves covers through gallery_images IDs and the existing public URL helper; this preserves the single content and storage system.- The sitemap is generated at build time by vite-plugin-sitemap; published Story URLs are fetched from the database during the build, so new Stories appear in the sitemap only after the next build/deploy.
 - Social link previews for /delivery and /preview are served by public/bot-preview.php via a crawler-only .htaccess rewrite on cPanel; crawlers don't run JS and the host is a static SPA.
 - Homepage featured selection uses published images explicitly curated in homepage_featured, independent of Portfolio membership and Story/category publication; the homepage requests all selections while other callers may supply a cap. Category metadata is descriptive only, never a visibility gate.
+
+- Main public pages use PageMetadata to temporarily replace static head fallbacks with one bilingual, self-referencing canonical and matching social tags; Stories and Deliveries retain their own metadata handlers.
+- Keep a single primary business entity in the static head; page-specific structured data references its stable @id rather than duplicating business details.
+- Shared section headings accept page context so full pages have an H1 without changing embedded homepage headings; responsive Experience headings use exactly one H1 at the active breakpoint.

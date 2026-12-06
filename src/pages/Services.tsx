@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import PageMetadata from '@/components/PageMetadata';
+import { BUSINESS_ID } from '@/lib/pageSeo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useIsMobile } from '@/hooks/use-mobile';
 import Header from '@/components/layout/Header';
@@ -93,7 +95,7 @@ const Services = () => {
     '@type': 'Service',
     name: lang === 'ro' ? 'Servicii Fotografie Nuntă' : 'Wedding Photography Services',
     description: seo.description,
-    provider: { '@type': 'Person', name: 'Jimmy Hada' },
+    provider: { '@id': BUSINESS_ID },
     areaServed: ['Cluj-Napoca', 'Transylvania', 'Romania'],
     priceRange: '€€€',
   };
@@ -141,18 +143,8 @@ const Services = () => {
 
   return (
     <>
+      <PageMetadata page="services" seo={seo} />
       <Helmet>
-        <title>{seo.title}</title>
-        <meta name="description" content={seo.description} />
-        <link rel="canonical" href="https://jimmyhada.com/services" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://jimmyhada.com/services" />
-        <meta property="og:title" content={seo.title} />
-        <meta property="og:description" content={seo.description} />
-        <meta property="og:locale" content={lang === 'ro' ? 'ro_RO' : 'en_US'} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={seo.title} />
-        <meta name="twitter:description" content={seo.description} />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 

@@ -44,3 +44,11 @@
 
 - [x] Add bilingual hero breadcrumb and reuse Portfolio mobile back-to-top; retain existing intro paragraph breaks.
 - [x] Verified a published Story in RO/EN at desktop/390px, breadcrumb navigation, mobile back-to-top, lightbox hiding and preserved intro line breaks; automated build passed.
+
+# Public page consistency and metadata
+
+- [x] Standardize annual availability, English form labels and dynamic copyright year.
+- [x] Align Story card excerpts and links while preserving full-card navigation.
+- [x] Correct main-page H1s, clean canonicals and unique bilingual metadata.
+- [x] Consolidate primary business schema and retain page-specific references.
+- [x] Verified all seven main pages in RO/EN at 1252px and 390px: one visible H1, one clean canonical, matching metadata, dynamic year and no overflow; 113 Portfolio photos and all three Stories decode, card links align, language/availability links work, 19 tests pass and automated build is OK.

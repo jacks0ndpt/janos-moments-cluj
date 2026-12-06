@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import PageMetadata from '@/components/PageMetadata';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { ArrowDown } from 'lucide-react';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -25,6 +27,9 @@ const Experience = () => {
   const { language } = useLanguage();
   const lang = language as Lang;
   const reduceMotion = useReducedMotion();
+  const isMobile = useIsMobile();
+  const DesktopHeading = isMobile ? "p" : "h1";
+  const MobileHeading = isMobile ? "h1" : "p";
 
   const [config, setConfig] = useState<ExperienceConfig>(() => defaultConfig());
   const [resolved, setResolved] = useState<Map<string, ResolvedImage>>(new Map());
@@ -127,19 +132,11 @@ const Experience = () => {
 
   return (
     <>
+      <PageMetadata page="experience" seo={seo} noindex={!config.isEnabled} />
       <Helmet>
-        <title>{seo.title}</title>
-        <meta name="description" content={seo.description} />
-        {!config.isEnabled && <meta name="robots" content="noindex, nofollow" />}
-        <link rel="canonical" href={`${SITE}${lang === 'ro' ? '/ro/experience' : '/en/experience'}`} />
         <link rel="alternate" hrefLang="ro" href={`${SITE}/ro/experience`} />
         <link rel="alternate" hrefLang="en" href={`${SITE}/en/experience`} />
         <link rel="alternate" hrefLang="x-default" href={`${SITE}/experience`} />
-        <meta property="og:title" content={seo.title} />
-        <meta property="og:description" content={seo.description} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={`${SITE}${lang === 'ro' ? '/ro/experience' : '/en/experience'}`} />
-        <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ro_RO'} />
       </Helmet>
 
       <Header />
@@ -159,9 +156,9 @@ const Experience = () => {
               className="max-w-3xl"
             >
               <p className="text-background/80 text-xs md:text-sm tracking-[0.25em] mb-6">{c.hero.label}</p>
-              <h1 className="font-heading text-3xl md:text-5xl lg:text-6xl text-background leading-tight mb-6">
+              <DesktopHeading className="font-heading text-3xl md:text-5xl lg:text-6xl text-background leading-tight mb-6">
                 {c.hero.heading}
-              </h1>
+              </DesktopHeading>
               <p className="text-background/85 text-base md:text-lg max-w-xl leading-relaxed">{c.hero.body}</p>
             </motion.div>
           </div>
@@ -188,7 +185,7 @@ const Experience = () => {
               transition={{ duration: 0.8 }}
             >
               <p className="text-muted-foreground text-xs tracking-[0.25em] mb-5">{c.hero.label}</p>
-              <h1 className="font-heading text-3xl leading-tight mb-5 text-foreground">{c.hero.heading}</h1>
+              <MobileHeading className="font-heading text-3xl leading-tight mb-5 text-foreground">{c.hero.heading}</MobileHeading>
               <p className="text-base text-muted-foreground leading-relaxed">{c.hero.body}</p>
             </motion.div>
           </div>

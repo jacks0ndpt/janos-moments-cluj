@@ -28,15 +28,15 @@ export default function FeaturedStoriesSection() {
             const hook = firstParagraph(ro ? story.intro_ro : story.intro_en);
             const meta = [story.venue, story.location].filter(Boolean).join(" · ");
             return (
-              <Link key={story.id} to={`/stories/${encodeURIComponent(story.slug)}`} className="group block min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4">
-                <article>
+              <Link key={story.id} to={`/stories/${encodeURIComponent(story.slug)}`} className="group flex min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4">
+                <article className="flex flex-col w-full">
                   <div className="aspect-[4/3] bg-muted overflow-hidden mb-5">
                     {story.cover && <img src={publicUrl(story.cover.storage_path)} alt={(ro ? story.cover.alt_ro : story.cover.alt_en) || name} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />}
                   </div>
                   <h3 className="font-heading text-3xl leading-tight mb-1 break-words">{name}</h3>
                   {meta && <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground mb-3">{meta}</p>}
-                  {hook && <p className="text-muted-foreground leading-relaxed line-clamp-3 mb-4">{hook}</p>}
-                  <span className="text-sm border-b border-foreground/30 group-hover:border-foreground pb-0.5 transition-colors">{ro ? "Vezi povestea →" : "View story →"}</span>
+                  {hook && <p className="text-muted-foreground leading-relaxed line-clamp-3 md:line-clamp-2 md:min-h-[3.25rem] mb-4">{hook}</p>}
+                  <span className="mt-auto self-start text-sm border-b border-foreground/30 group-hover:border-foreground pb-0.5 transition-colors">{ro ? "Vezi povestea →" : "View story →"}</span>
                 </article>
               </Link>
             );

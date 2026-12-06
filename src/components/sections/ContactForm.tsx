@@ -24,6 +24,7 @@ interface ContactFormProps {
 
 const ContactForm = ({ isFullPage = false }: ContactFormProps) => {
   const { t, language } = useLanguage();
+  const Heading = isFullPage ? motion.h1 : motion.h2;
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [eventType, setEventType] = useState<string>('');
@@ -139,15 +140,15 @@ const ContactForm = ({ isFullPage = false }: ContactFormProps) => {
             ref={infoRef}
             style={{ x: infoX }}
           >
-            <motion.h2 
+            <Heading 
               className="font-heading text-4xl md:text-5xl lg:text-6xl mb-6"
               initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: isMobile ? "0px 0px -50px 0px" : "0px" }}
               transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              {t('contact.title')}
-            </motion.h2>
+              {isFullPage ? 'Contact' : t('contact.title')}
+            </Heading>
             <motion.p 
               className="text-muted-foreground text-lg mb-8 leading-relaxed"
               initial={{ opacity: 0, y: isMobile ? 10 : 20 }}

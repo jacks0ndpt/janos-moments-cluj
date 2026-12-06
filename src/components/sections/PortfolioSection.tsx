@@ -15,6 +15,7 @@ interface PortfolioSectionProps {
   showFilters?: boolean;
   limit?: number;
   featured?: boolean;
+  headingLevel?: "h1" | "h2";
 }
 
 // Optimized image component - no per-image scroll listeners
@@ -99,8 +100,9 @@ const PortfolioImageCard = memo(({
 
 PortfolioImageCard.displayName = 'PortfolioImageCard';
 
-const PortfolioSection = ({ showFilters = true, limit, featured = false }: PortfolioSectionProps) => {
+const PortfolioSection = ({ showFilters = true, limit, featured = false, headingLevel = "h2" }: PortfolioSectionProps) => {
   const { t } = useLanguage();
+  const Heading = headingLevel === "h1" ? motion.h1 : motion.h2;
   const [activeFilter, setActiveFilter] = useState<'all' | 'weddings' | 'events' | 'couples'>('all');
   const [portfolioImages, setPortfolioImages] = useState<PortfolioImage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -159,14 +161,14 @@ const PortfolioSection = ({ showFilters = true, limit, featured = false }: Portf
         <div className="container-wide">
           {/* Header - simplified animation */}
           <div className="text-center mb-12">
-            <motion.h2 
+            <Heading 
               className="font-heading text-4xl md:text-5xl lg:text-6xl mb-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
               {t('portfolio.title')}
-            </motion.h2>
+            </Heading>
             <motion.p 
               className="text-muted-foreground max-w-2xl mx-auto"
               initial={{ opacity: 0 }}

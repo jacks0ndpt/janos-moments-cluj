@@ -1,3 +1,4 @@
+import { PAGE_SEO } from '@/lib/pageSeo';
 // ---------------------------------------------------------------------------
 // Services page — DEFAULT (approved) bilingual content.
 // Romanian is canonical; English mirrors it closely.
@@ -172,16 +173,8 @@ export type ServicesContent = {
 export type ServicesSeo = { title: string; description: string };
 
 export const DEFAULT_SEO: Record<Lang, ServicesSeo> = {
-  ro: {
-    title: 'Prețuri Fotograf Nuntă | Cluj-Napoca | Jimmy Hada',
-    description:
-      'Pachete fotografie nuntă în Cluj-Napoca de la 700 EUR. Acoperire discretă, fotografii naturale, galerie online privată. Solicită disponibilitatea.',
-  },
-  en: {
-    title: 'Wedding Photography Pricing | Cluj-Napoca | Jimmy Hada',
-    description:
-      'Wedding photography packages in Cluj-Napoca from €700. Discreet coverage, natural photographs, private online gallery. Check availability.',
-  },
+  ro: { ...PAGE_SEO.services.ro },
+  en: { ...PAGE_SEO.services.en },
 };
 
 export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
@@ -201,7 +194,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
         'Sunt aproape de voi pe tot parcursul zilei, fără să vă întrerup. Vă ghidez atunci când este util și vă las spațiu în restul timpului.',
       price: 'Pachetele de nuntă pornesc de la 700 EUR.',
       availability:
-        'Fotografiez 5–8 nunți pe an, ca să pot fi complet implicat la fiecare.',
+        'Fotografiez 8–10 nunți pe an, ca să pot fi complet implicat la fiecare.',
       ctaLabel: 'Verifică disponibilitatea',
       ctaHref: '/contact',
       secondaryLabel: 'Vezi portofoliul',
@@ -372,7 +365,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
         'I stay close to you throughout the day without interrupting it. I offer guidance when it helps and give you space the rest of the time.',
       price: 'Wedding packages start from €700.',
       availability:
-        'I photograph 5–8 weddings a year, so I can be fully involved in every one.',
+        'I photograph 8–10 weddings a year, so I can be fully involved in every one.',
       ctaLabel: 'Check availability',
       ctaHref: '/contact',
       secondaryLabel: 'View portfolio',

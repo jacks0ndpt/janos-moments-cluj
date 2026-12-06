@@ -1,3 +1,4 @@
+import { WEDDING_RANGE } from '@/lib/siteDetails';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 type Language = 'en' | 'ro';
@@ -70,7 +71,7 @@ const translations: Record<Language, Record<string, string>> = {
     'services.extras.engagement': 'Engagement session',
     'services.extras.album': 'Trash the dress session',
     'services.cta': 'Check availability + get pricing',
-    'services.availability': 'Limited availability: 5-8 weddings per year',
+    'services.availability': `Limited availability: ${WEDDING_RANGE} weddings per year`,
 
     // Testimonials
     'testimonials.title': 'Kind Words',
@@ -97,7 +98,7 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.form.eventType': 'Event type',
     'contact.form.eventType.wedding': 'Wedding',
     'contact.form.eventType.baptism': 'Baptism',
-    'contact.form.eventType.other': 'Other Events',
+    'contact.form.eventType.other': 'Other event',
     'contact.form.date': 'Event date',
     'contact.form.location': 'Location',
     'contact.form.hours': 'Estimated hours',
@@ -108,7 +109,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Footer
     'footer.tagline': 'Documentary wedding photography in Cluj-Napoca & Transylvania',
-    'footer.copyright': '© 2024 Jimmy Hada Photography. All rights reserved.',
+    'footer.copyright': '© {year} Jimmy Hada Photography. All rights reserved.',
     'footer.privacy': 'Privacy Policy',
     'footer.instagram': 'Instagram',
     'footer.email': 'Email',
@@ -180,7 +181,7 @@ const translations: Record<Language, Record<string, string>> = {
     'services.extras.engagement': 'Ședință de logodnă',
     'services.extras.album': 'Ședință Trash the Dress',
     'services.cta': 'Verifică disponibilitatea si solicită o oferta',
-    'services.availability': 'Disponibilitate limitată: 5-8 nunți pe an',
+    'services.availability': `Disponibilitate limitată: ${WEDDING_RANGE} nunți pe an`,
 
     // Testimonials
     'testimonials.title': 'Testimoniale',
@@ -218,7 +219,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Footer
     'footer.tagline': 'Fotografie documentară de nuntă în Cluj-Napoca & Transilvania',
-    'footer.copyright': '© 2024 Jimmy Hada Photography. Toate drepturile rezervate.',
+    'footer.copyright': '© {year} Jimmy Hada Photography. Toate drepturile rezervate.',
     'footer.privacy': 'Politica de confidențialitate',
     'footer.instagram': 'Instagram',
     'footer.email': 'Email',

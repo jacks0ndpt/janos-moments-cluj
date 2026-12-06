@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async';
+import PageMetadata from '@/components/PageMetadata';
+import { BUSINESS_ID } from '@/lib/pageSeo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -6,12 +8,13 @@ import AboutSection from '@/components/sections/AboutSection';
 import PortfolioSection from '@/components/sections/PortfolioSection';
 
 const About = () => {
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Jimmy Hada",
+    "worksFor": { "@id": BUSINESS_ID },
     "jobTitle": language === 'en' ? "Wedding Photographer" : "Fotograf de Nuntă",
     "description": language === 'en'
       ? "Documentary wedding photographer based in Cluj-Napoca, specializing in authentic moments and natural light photography."
@@ -27,64 +30,9 @@ const About = () => {
 
   return (
     <>
+      <PageMetadata page="about" />
       <Helmet>
-        <title>
-          {language === 'en' 
-            ? 'About Jimmy Hada | Wedding Photographer Cluj-Napoca'
-            : 'Despre Jimmy Hada | Fotograf Nuntă Cluj-Napoca'
-          }
-        </title>
-        <meta 
-          name="description" 
-          content={language === 'en'
-            ? 'Jimmy Hada is a documentary wedding photographer in Cluj-Napoca. Focused on real moments, natural light, and authentic storytelling.'
-            : 'Jimmy Hada, fotograf documentar de nuntă din Cluj-Napoca. Specializat în momente reale, lumină naturală și povești autentice.'
-          }
-        />
-        <link rel="canonical" href="https://jimmyhada.com/about" />
-        
-        {/* Open Graph */}
-        <meta property="og:type" content="profile" />
-        <meta property="og:url" content="https://jimmyhada.com/about" />
-        <meta 
-          property="og:title" 
-          content={language === 'en'
-            ? 'About Jimmy Hada | Wedding Photographer Cluj-Napoca'
-            : 'Despre Jimmy Hada | Fotograf Nuntă Cluj-Napoca'
-          }
-        />
-        <meta 
-          property="og:description" 
-          content={language === 'en'
-            ? 'Documentary wedding photographer in Cluj-Napoca focused on real moments and natural light.'
-            : 'Fotograf documentar de nuntă din Cluj-Napoca, specializat în momente reale și lumină naturală.'
-          }
-        />
-        <meta property="og:image" content="https://jimmyhada.com/portfolio/portfolio-1.jpg" />
-        <meta property="og:image:alt" content="Jimmy Hada - Wedding Photographer in Cluj-Napoca" />
-        <meta property="og:locale" content={language === 'en' ? 'en_US' : 'ro_RO'} />
-        
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta 
-          name="twitter:title" 
-          content={language === 'en'
-            ? 'About Jimmy Hada | Wedding Photographer Cluj-Napoca'
-            : 'Despre Jimmy Hada | Fotograf Nuntă Cluj-Napoca'
-          }
-        />
-        <meta 
-          name="twitter:description" 
-          content={language === 'en'
-            ? 'Documentary wedding photographer focused on real moments in Cluj-Napoca.'
-            : 'Fotograf documentar de nuntă, momente reale în Cluj-Napoca.'
-          }
-        />
-        <meta name="twitter:image" content="https://jimmyhada.com/portfolio/portfolio-1.jpg" />
-        
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 
       <Header />

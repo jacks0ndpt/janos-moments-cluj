@@ -1,3 +1,4 @@
+import { copyrightYear } from '@/lib/siteDetails';
 import { Link } from 'react-router-dom';
 import { Instagram, Mail, MapPin } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -81,7 +82,7 @@ const Footer = () => {
 
         {/* Bottom */}
         <div className="border-t border-border mt-12 pt-8 text-center text-sm text-muted-foreground">
-          <p>{t('footer.copyright')}</p>
+          <p>{t('footer.copyright').replace('{year}', String(copyrightYear()))}</p>
         </div>
       </div>
     </footer>
