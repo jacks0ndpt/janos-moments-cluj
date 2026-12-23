@@ -50,6 +50,13 @@
       "when": 1796325245168,
       "tag": "0006_add_link_preview_mode",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798053346945,
+      "tag": "0007_add_story_sort_order",
+      "breakpoints": true
     }
   ]
 }

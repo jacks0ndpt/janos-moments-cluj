@@ -253,6 +253,7 @@ export type Database = {
           location: string | null
           position: number
           slug: string
+          sort_order: number | null
           status: Database["public"]["Enums"]["gallery_status"]
           title_en: string
           title_ro: string
@@ -273,6 +274,7 @@ export type Database = {
           location?: string | null
           position?: number
           slug: string
+          sort_order?: number | null
           status?: Database["public"]["Enums"]["gallery_status"]
           title_en: string
           title_ro: string
@@ -292,6 +294,7 @@ export type Database = {
           location?: string | null
           position?: number
           slug?: string
+          sort_order?: number | null
           status?: Database["public"]["Enums"]["gallery_status"]
           title_en?: string
           title_ro?: string
