@@ -153,7 +153,7 @@ export const SERVICES_COPY: Record<Lang, ServicesCopy> = {
             'Editare individuală, cu un aspect natural',
             'Galerie online privată, doar pentru voi',
             'Livrare cu descărcare și partajare simplă',
-            'Galeria completă, de regulă în 3–4 săptămâni',
+            'Galeria completă, în cel mult 3 săptămâni de la eveniment',
           ],
         },
       ],
@@ -217,7 +217,7 @@ export const SERVICES_COPY: Record<Lang, ServicesCopy> = {
         },
         {
           q: 'În cât timp primim fotografiile?',
-          a: 'Galeria completă este livrată, de regulă, în 3–4 săptămâni de la eveniment. Termenul exact este stabilit de la început și menționat în contract, astfel încât să știți clar când veți primi fotografiile.',
+          a: 'Galeria completă este livrată în cel mult 3 săptămâni de la eveniment. Termenul exact este stabilit de la început și menționat în contract, astfel încât să știți clar când veți primi fotografiile.',
         },
         {
           q: 'Cum putem rezerva data?',
@@ -324,7 +324,7 @@ export const SERVICES_COPY: Record<Lang, ServicesCopy> = {
             'Individual editing, with a natural look',
             'A private online gallery, just for you',
             'Delivery with easy download and sharing',
-            'The complete gallery, usually within 3–4 weeks',
+            'The complete gallery, within 3 weeks of the event',
           ],
         },
       ],
@@ -388,7 +388,7 @@ export const SERVICES_COPY: Record<Lang, ServicesCopy> = {
         },
         {
           q: 'How soon do we receive the photographs?',
-          a: 'The complete gallery is usually delivered within 3–4 weeks after the event. The exact timeline is agreed from the start and stated in the contract, so you know clearly when you will receive your photographs.',
+          a: 'The complete gallery is delivered within 3 weeks of the event. The exact timeline is agreed from the start and stated in the contract, so you know clearly when you will receive your photographs.',
         },
         {
           q: 'How can we book our date?',

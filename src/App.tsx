@@ -47,6 +47,11 @@ const queryClient = new QueryClient({
   },
 });
 
+const HomepageRecoveryRedirect = () => {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: "/", search, hash }} replace />;
+};
+
 const App = () => {
   // GA listener component: sends page_view on route change (requires gtag snippet in index.html)
   const GAListener: React.FC = () => {
@@ -74,6 +79,9 @@ const App = () => {
               <GAListener />
               <Routes>
                 <Route path="/" element={<Index />} />
+                {/* Recovery aliases only: retain saved language and tracking parameters. */}
+                <Route path="/ro" element={<HomepageRecoveryRedirect />} />
+                <Route path="/en" element={<HomepageRecoveryRedirect />} />
                 <Route path="/portfolio" element={<Portfolio />} />
 <Route path="/stories" element={<Stories />} />
                 <Route path="/stories/:slug" element={<Story />} />

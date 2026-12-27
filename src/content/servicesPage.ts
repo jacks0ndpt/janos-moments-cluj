@@ -216,7 +216,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
         'Fotografii editate individual',
         'Galerie online privată',
         'Fișiere la rezoluție completă',
-        'Galeria completă, de regulă în 3–4 săptămâni',
+        'Galeria completă, în cel mult 3 săptămâni de la eveniment',
       ],
       moreLabel: 'Vezi toate detaliile',
       moreItems: [
@@ -262,7 +262,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
           step: '03',
           title: 'Primiți galeria',
           body:
-            'Fotografii editate individual, într-o galerie online privată, de regulă în 3–4 săptămâni.',
+            'Fotografii editate individual, într-o galerie online privată, în cel mult 3 săptămâni de la eveniment.',
         },
       ],
       detailsLabel: 'Ce discutăm înainte de nuntă',
@@ -313,7 +313,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
         },
         {
           q: 'În cât timp primim fotografiile?',
-          a: 'Galeria completă este livrată, de regulă, în 3–4 săptămâni de la eveniment. Termenul exact este menționat în contract.',
+          a: 'Galeria completă este livrată în cel mult 3 săptămâni de la eveniment. Termenul exact este menționat în contract.',
         },
         {
           q: 'Cum putem rezerva data?',
@@ -387,7 +387,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
         'Individually edited photographs',
         'Private online gallery',
         'Full-resolution files',
-        'The complete gallery, usually within 3–4 weeks',
+        'The complete gallery, within 3 weeks of the event',
       ],
       moreLabel: 'See all details',
       moreItems: [
@@ -433,7 +433,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
           step: '03',
           title: 'You receive the gallery',
           body:
-            'Individually edited photographs in a private online gallery, usually within 3–4 weeks.',
+            'Individually edited photographs in a private online gallery, within 3 weeks of the event.',
         },
       ],
       detailsLabel: 'What we discuss before the wedding',
@@ -484,7 +484,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
         },
         {
           q: 'How soon do we receive the photographs?',
-          a: 'The complete gallery is usually delivered within 3–4 weeks after the event. The exact timeline is stated in the contract.',
+          a: 'The complete gallery is delivered within 3 weeks of the event. The exact timeline is stated in the contract.',
         },
         {
           q: 'How can we book our date?',

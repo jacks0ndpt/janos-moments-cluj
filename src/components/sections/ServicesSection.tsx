@@ -52,7 +52,7 @@ const ServicesSection = ({ isFullPage = false }: ServicesSectionProps) => {
     { icon: Image, label: language === 'en' ? 'Full day, no rushing' : 'Povestea completă a zilei, fără grabă' },
     { icon: Sparkles, label: language === 'en' ? 'Natural, carefully edited images' : 'Editare atentă, aspect natural' },
     { icon: Camera, label: language === 'en' ? 'Easy sharing with family' : 'Galerie ușor de accesat' },
-    { icon: Clock, label: language === 'en' ? 'Delivery within 4 weeks' : 'Livrare în până la 4 săptămâni' },
+    { icon: Clock, label: language === 'en' ? 'Delivery within 3 weeks' : 'Livrare în maximum 3 săptămâni' },
   ];
 
   return (
