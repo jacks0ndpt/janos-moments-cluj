@@ -117,6 +117,11 @@ const PortfolioWeddings = () => {
             <Button asChild size="lg">
               <Link to="/contact">{t('contact.form.submit')}</Link>
             </Button>
+            <div className="mt-3">
+              <Link to="/services" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+                {language === 'ro' ? 'Ce include fotografia de nuntă' : "What's included in wedding photography"}
+              </Link>
+            </div>
           </div>
         </section>
       </main>

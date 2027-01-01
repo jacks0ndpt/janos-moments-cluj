@@ -220,6 +220,11 @@ export default function Story() {
                   {text("Explore more stories", "Descoperă mai multe povești")}
                 </Link>
               </div>
+              <div className="mt-3">
+                <Link to="/services" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+                  {text("Explore services and pricing", "Descoperă serviciile și tarifele")}
+                </Link>
+              </div>
             </section>
 
             {lightbox !== null && lightboxImages[lightbox] && (

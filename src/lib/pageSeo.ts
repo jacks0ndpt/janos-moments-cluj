@@ -19,8 +19,8 @@ export const PAGE_SEO = {
   },
   services: {
     path: '/services',
-    ro: { title: 'Servicii fotografie de nuntă Cluj-Napoca | Jimmy Hada', description: 'Servicii de fotografie de nuntă în Cluj-Napoca, cu acoperire completă, galerie online privată și pachete începând de la 700 EUR.' },
-    en: { title: 'Wedding Photography Services in Cluj-Napoca | Jimmy Hada', description: 'Wedding photography in Cluj-Napoca with full-day coverage, a private online gallery and packages starting from €700.' },
+    ro: { title: 'Fotograf de nuntă Cluj – Prețuri și servicii | Jimmy Hada', description: 'Fotograf de nuntă în Cluj-Napoca, cu un stil natural și documentar. Pachete de la 700 EUR. Descoperiți ce includ și verificați disponibilitatea.' },
+    en: { title: 'Wedding Photographer in Cluj – Pricing & Services | Jimmy Hada', description: "Natural, documentary wedding photography in Cluj-Napoca. Packages from €700. Explore what's included and check availability for your wedding date." },
   },
   about: {
     path: '/about',

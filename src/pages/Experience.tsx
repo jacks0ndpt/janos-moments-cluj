@@ -314,6 +314,11 @@ const Experience = () => {
                 <Button asChild variant="hero-light" size="lg">
                   <Link to="/contact">{c.closing.cta}</Link>
                 </Button>
+                <div className="mt-3">
+                  <Link to="/services" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 text-background hover:text-background/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background rounded-sm bg-foreground/60 px-3">
+                    {language === 'ro' ? 'Descoperă serviciile și tarifele' : 'Explore services and pricing'}
+                  </Link>
+                </div>
               </div>
             </motion.div>
           </div>

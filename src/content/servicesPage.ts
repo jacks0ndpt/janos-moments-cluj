@@ -181,20 +181,20 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
   // ========================= ROMANIAN (canonical) =========================
   ro: {
     nav: {
-      service: 'Serviciu',
+      service: 'Servicii',
       pricing: 'Tarife',
       process: 'Proces',
       reviews: 'Recenzii',
       faq: 'Întrebări',
     },
     hero: {
-      label: 'Servicii',
+      label: 'Fotografie de nuntă în Cluj-Napoca',
       title: 'Ziua voastră, fotografiată așa cum s-a simțit',
       body:
         'Sunt aproape de voi pe tot parcursul zilei, fără să vă întrerup. Vă ghidez atunci când este util și vă las spațiu în restul timpului.',
       price: 'Pachetele de nuntă pornesc de la 700 EUR.',
       availability:
-        'Fotografiez 8–10 nunți pe an, ca să pot fi complet implicat la fiecare.',
+        'Fotografiez 8–10 nunți pe an, ca să pot fi complet implicat la fiecare eveniment.',
       ctaLabel: 'Verifică disponibilitatea',
       ctaHref: '/contact',
       secondaryLabel: 'Vezi portofoliul',
@@ -202,7 +202,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
     },
     service: {
       label: 'Serviciul principal',
-      title: 'Fotografie de nuntă',
+      title: 'Ce include fotografia de nuntă',
       intro:
         'Acoperirea începe de la pregătiri și continuă până în momentele de seară, după programul stabilit împreună. Fotografiez momentele importante, dar și gesturile mici care se întâmplă între ele.',
       benefits: [
@@ -229,7 +229,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
     },
     pricing: {
       label: 'Tarife',
-      title: 'Transparență de la început',
+      title: 'Cât costă fotografia de nuntă în Cluj?',
       price: 'Pachetele de nuntă pornesc de la 700 EUR.',
       body: 'Prețul final depinde de câteva detalii ale evenimentului vostru:',
       factors: [
@@ -359,7 +359,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
       faq: 'Questions',
     },
     hero: {
-      label: 'Services',
+      label: 'Wedding photography in Cluj-Napoca',
       title: 'Your day, photographed the way it felt',
       body:
         'I stay close to you throughout the day without interrupting it. I offer guidance when it helps and give you space the rest of the time.',
@@ -373,7 +373,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
     },
     service: {
       label: 'Main service',
-      title: 'Wedding photography',
+      title: "What's included in wedding photography",
       intro:
         'Coverage starts with the preparations and continues into the evening, following the schedule we agree on together. I photograph the important moments as well as the small gestures in between.',
       benefits: [
@@ -400,7 +400,7 @@ export const DEFAULT_CONTENT: Record<Lang, ServicesContent> = {
     },
     pricing: {
       label: 'Pricing',
-      title: 'Transparent from the start',
+      title: 'How much does wedding photography cost in Cluj?',
       price: 'Wedding packages start from €700.',
       body: 'The final price depends on a few details of your day:',
       factors: [

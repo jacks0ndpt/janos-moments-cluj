@@ -155,6 +155,11 @@ const ServicesSection = ({ isFullPage = false }: ServicesSectionProps) => {
               <Button asChild variant="hero" size="lg" className="w-full sm:w-auto whitespace-normal h-auto py-3">
                 <Link to="/contact">{t('services.cta')}</Link>
               </Button>
+              <div className="mt-3">
+                <Link to="/services" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+                  {language === 'ro' ? 'Vezi serviciile și prețurile' : 'View services and pricing'}
+                </Link>
+              </div>
             </motion.div>
           </motion.div>
 

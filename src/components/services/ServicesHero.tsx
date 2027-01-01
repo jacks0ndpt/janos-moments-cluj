@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CtaButtons, SectionLabel, fadeUp } from './shared';
+import { CtaButtons, fadeUp } from './shared';
 import type { ServicesContent } from '@/content/servicesPage';
 
 interface Props {
@@ -14,14 +14,14 @@ const ServicesHero = ({ copy, imageSrc, imageAlt, objectPosition }: Props) => (
     <div className="container-wide">
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div className="max-w-xl">
-          <SectionLabel>{copy.label}</SectionLabel>
-          <motion.h1
+          <h1 className="font-body text-sm md:text-base font-medium leading-relaxed text-foreground mb-4">{copy.label}</h1>
+          <motion.p
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.05 }}
             className="font-heading text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.1] mb-5"
           >
             {copy.title}
-          </motion.h1>
+          </motion.p>
           <motion.p
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.12 }}
